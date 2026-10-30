@@ -10,7 +10,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 | 2026-10-25 | Windows 11 Pro | 3.11.9 | Claude Code | `tests/selftest.py` | All 19 pass in about 20 s, after the beat_grid fix below |
 | 2026-10-25 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.1: `tests/selftest.py` (now with romans, make_track, cards, env); `cards.py` on LOVE 2000's first-pass track with stems rebuilt from its MP4s | All 25 pass; LOVE 2000 gets 22 cards in about 5 s (the hand-made 0.2.0 pass had 23, after a first count of 67) |
 | 2026-10-30 | Windows 11 Pro | 3.11.9 | Claude Code (fork) | 0.2.1 first pass and Phase 2 on a J-rock anime song with key changes (This game, Konomi Suzuki), checker Chord Follower | Done to Phase 2: C-sharp minor, E minor, F minor, 147 BPM, 174 bars, 52 option cards (one pick changed a chord); found: rows cut across section starts, `chordtones.js` reads a power chord (`C#5`) as a major triad (written `C#(no3)` instead), `cards.py` prints a card's bar one too low when a chord starts on a bar line (label only); all three fixed in 0.2.2 |
-| 2026-10-30 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.2: `tests/selftest.py` (now checks rows and power chords); the new `cards.py` bar labels on This game's track | All 26 pass; 0 of 205 labels off (83 before) |
+| 2026-10-30 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.2: `tests/selftest.py` (now checks rows, power chords and chord-book numerals); the new `cards.py` bar labels and `romans.py` numerals on This game's track | All 26 pass; 0 of 205 labels off (83 before); 32 numerals rewritten (e.g. F#/A# = II/♯IV(V/V)) |
 
 ## Test scripts
 

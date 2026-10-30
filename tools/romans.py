@@ -1,27 +1,19 @@
 """Music Digest: Roman numerals and key facts for chord symbols. Imported by make_track.py and cards.py.
 
-roman(sym, key) writes a chord's Roman numeral in the house style (guide section 3):
-  uppercase major, lowercase minor, ° dim, ø half-dim, + aug; borrowed roots with ♭ (♭III, ♭VI, ♭VII);
-  secondary dominants V/x and V7/x; inversions as figures (I⁶, V⁶₄, ii⁶₅, V⁴₃, I⁴₂), never "/bass";
-  a major triad over the note a whole step above its root (G/A) is that note's 11 chord (V11 in D).
+roman(sym, key) writes a chord's Roman numeral in the house style (guide section 3, the user's chord book):
+  uppercase major, lowercase minor, ° dim, ø half-dim, + aug; degrees are counted by letter from the tonic of
+  the major or natural minor scale, with ♭/♯ for notes outside it (♭III, ♯IV); inversions as chord/bass degree
+  (D/F# in D = I/III, Db/C in Db = I/VII); a secondary dominant is its own degree with the function in
+  parentheses (II(V/V), III7(V7/vi), II/♯IV(V/V)); a major triad over the note a whole step above its root
+  (G/A) is that note's 11 chord (V11 in D).
 key_scale(key) gives the key's pitch classes, borrowed roots and tonic for the card filter.
 Pure Python, no packages.
 """
 import re
 
 LET = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
-SUP = {'6': '⁶', '4': '⁴'}
-SUB = {'4': '₄', '5': '₅', '3': '₃', '2': '₂'}
-FIG = {('3', False): SUP['6'], ('5', False): SUP['6'] + SUB['4'],
-       ('3', True): SUP['6'] + SUB['5'], ('5', True): SUP['4'] + SUB['3'], ('7', True): SUP['4'] + SUB['2']}
-FLAT = '♭'
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
 MINOR = [0, 2, 3, 5, 7, 8, 10]
-# numeral per semitone above the tonic (case is set from the chord's third)
-NUM_MAJOR = {0: 'I', 1: FLAT + 'II', 2: 'II', 3: FLAT + 'III', 4: 'III', 5: 'IV', 6: '#IV', 7: 'V',
-             8: FLAT + 'VI', 9: 'VI', 10: FLAT + 'VII', 11: 'VII'}
-NUM_MINOR = {0: 'I', 1: FLAT + 'II', 2: 'II', 3: 'III', 4: '#III', 5: 'IV', 6: '#IV', 7: 'V',
-             8: 'VI', 9: '#VI', 10: 'VII', 11: 'VII'}
 # targets of secondary dominants: root of the dominant -> the degree it points at (major keys)
 SEC_MAJOR = {2: 'V', 4: 'vi', 9: 'ii', 11: 'iii', 0: 'IV'}
 SEC_MINOR = {0: 'iv', 2: 'V'}
@@ -88,6 +80,20 @@ def shape(q):
     return minor or (third == 3), third, fifth, sev, suf
 
 
+LETTERS = 'CDEFGAB'
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+
+
+def degree(note, key):
+    """Note name + key name -> scale degree counted by letter, with ♭/♯ against the major or natural minor scale."""
+    note = note.replace('♭', 'b').replace('♯', '#')
+    m = re.match(r'\s*([A-G])', key or 'C major')
+    tonic, minor_key = key_of(key)
+    i = (LETTERS.index(note[0]) - LETTERS.index(m.group(1))) % 7
+    d = (pc(note) - (tonic + (MINOR if minor_key else MAJOR)[i]) + 6) % 12 - 6
+    return ('♯' * d if d > 0 else '♭' * -d) + ROMAN[i]
+
+
 def roman(sym, key):
     """Chord symbol + key name -> Roman numeral in the house style ('?' when it can't be read)."""
     if sym.strip().upper() in ('N.C.', 'NC'):
@@ -99,32 +105,15 @@ def roman(sym, key):
     tonic, minor_key = key_of(key)
     r = (pc(root) - tonic) % 12
     is_min, third, fifth, sev, suf = shape(q)
-    num = (NUM_MINOR if minor_key else NUM_MAJOR)[r]
+    num = degree(root, key)
     if is_min or (third == 3):
         num = num.lower()
     b = (pc(bass) - pc(root)) % 12 if bass else 0
     # G/A: a major triad over the note a whole step above its root -> that note's 11 chord
     if bass and b == 2 and not is_min and third == 4 and sev is None:
-        r2 = (pc(bass) - tonic) % 12
-        return (NUM_MINOR if minor_key else NUM_MAJOR)[(r2 + 12) % 12] + '11'
+        return degree(bass, key) + '11'
     # secondary dominant: a major triad or dominant 7th on a root that points at another degree
     sec = (SEC_MINOR if minor_key else SEC_MAJOR).get(r)
     dominant = third == 4 and fifth == 7 and sev in (None, 10) and re.fullmatch(r'(7|9|13)?', suf or '')
-    if sec and dominant and not (r == 0 and sev is None):
-        head = 'V' + (suf if not bass else '')
-    else:
-        head = num + (suf if not bass else '')
-        sec = None
-    # inversion figures
-    fig = ''
-    if bass and b:
-        has7 = sev is not None or b in (10, 11)
-        which = '3' if b == third else '5' if b == fifth else '7' if (b == sev or b in (10, 11, 9)) else None
-        if which is None:
-            name = (NUM_MINOR if minor_key else NUM_MAJOR)[(pc(bass) - tonic) % 12]
-            return head + suf * (bool(bass)) + ' (' + name + ' bass)' + ('/' + sec if sec else '')
-        fig = FIG.get((which, has7), '')
-        keep = re.sub(r'^(maj7|7)$', '', suf)
-        keep = {'ø7': 'ø', '°7': '°'}.get(keep, keep)
-        head = head + keep
-    return head + fig + ('/' + sec if sec else '')
+    func = f'(V{suf}/{sec})' if sec and dominant and not (r == 0 and sev is None) else ''
+    return num + suf + ('/' + degree(bass, key) if bass and b else '') + func

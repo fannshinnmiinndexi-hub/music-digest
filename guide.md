@@ -46,8 +46,8 @@ Read `config.json` and follow its `notes` first. Run the tools with `{python}` a
 ## 3. Notation
 
 - Chords: `Cmaj7`, `Am7`, `G7`, `F#m7b5`, `Csus4`, `C/E` (slash = bass). ASCII `b`/`#` in data.
-- Roman numerals: uppercase major, lowercase minor, `°` diminished, `ø` half-diminished, `+` augmented. Borrowed `bVI`, `bVII`, `iv`. Secondary `V/V`, `V7/vi`.
-- Inversions as figures, never `/bass` in a numeral: D/F# in D = `I⁶`, A/E = `V⁶₄`, A7/C# = `V⁶₅`, A7/E = `V⁴₃`, A7/G = `V⁴₂`. A `/` in a numeral means a secondary dominant (`V/V`, `V⁶/vi`), and the checker colours it so. A major triad over the note a whole step above its root is that note's 11 chord (G/A in D = `V11`). `tools/romans.py` writes all of this from the key; `make_track.py` and `cards.py` use it.
+- Roman numerals: uppercase major, lowercase minor, `°` diminished, `ø` half-diminished, `+` augmented. Borrowed `bVI`, `bVII`, `iv`. Secondary dominants as their own degree with the function in parentheses, as in the user's chord book: `II(V/V)`, `III7(V7/vi)`, `I7(V7/IV)`.
+- Degrees are counted by letter from the tonic of the major or natural minor scale, with `♭`/`♯` for notes outside it (E/G# in C: G# is `♯V`, not `♭VI`). Inversions as chord/bass degree, like the chord book (the user's choice, 2026-10-30): D/F# in D = `I/III`, A/E = `V/II`, Db/C in Db = `I/VII`, E/G# in C = `III/♯V(V/vi)`. A `/` outside parentheses is the bass; inside parentheses it is the function, and the checker colours that as a secondary dominant. A major triad over the note a whole step above its root is that note's 11 chord (G/A in D = `V11`). `tools/romans.py` writes all of this from the key; `make_track.py` and `cards.py` use it.
 - Sections: Intro, V1, PC, C, Post-chorus, B, Outro, with bar counts: `V1 [16]`.
 - Tempo `BPM`, meter `4/4`, key `A minor` / `E♭ major`.
 
@@ -253,7 +253,7 @@ Every piano voicing (chart and option cards) is voice-led: keep common tones, mo
 | Real chord tones missing from the scores (key read as B instead of E♭) | overtones removed using the bass stem | tools remove overtones from the harmonic stems themselves (fixed 0.1.0) |
 | Every major chord gets a maj7 card (67 cards on LOVE 2000) | distorted guitar adds a major 7th to the chroma | `cards.py`: a variant must beat this song's own median gain + 0.05 (§5 Phase 1.6); 22 cards |
 | Nonsense candidates (Amaj7/Db, Ebm7b5/A in D♭) | "+ parallel minor" let foreign notes in | ≤ 1 note outside the key, usual roots only, half-diminished only on vii/#iv (`cards.py`) |
-| An inversion coloured as a secondary dominant | `/bass` written in the numeral | figures (`I⁴₂`), `romans.py` (§3) |
+| An inversion coloured as a secondary dominant | `/bass` written in the numeral | the function goes in parentheses (`II/♯IV(V/V)`), the checker colours only that (0.2.2; 0.2.1 used figures) |
 | Rows start mid-line in the checker ("a bit messy", This game) | `make_track.py` cut rows every 4 bars from bar 1, across section starts | rows restart at every section, 4-bar lines inside, short tails joined; `rows` for other phrase lengths (§5 step 5) |
 | A power chord (`C#5`) sounds with a major third | `chordtones.js` had no rule for `5` | `5` after the root = root + fifth (0.2.2); write the chart's power chords as they are |
 | A card's bar number one too low | chord times rounded to ms, floored to the bar before | `cards.py` allows 10 ms (0.2.2) |

@@ -179,13 +179,15 @@ def main():
         sys.dont_write_bytecode = True
         sys.path.insert(0, TOOLS)
         from romans import roman
-        SUP6, SUP4, SUB2, SUB4, SUB5 = chr(0x2076), chr(0x2074), chr(0x2082), chr(0x2084), chr(0x2085)
-        cases = [('Db major', 'Eb7', 'V7/V'), ('Db major', 'Db/C', 'I' + SUP4 + SUB2), ('Db major', 'Bbm7', 'vi7'),
-                 ('Db major', 'Gb/Ab', 'V11'), ('C major', 'Fm', 'iv'), ('C major', 'Bb', chr(0x266D) + 'VII'),
-                 ('C major', 'C/G', 'I' + SUP6 + SUB4), ('C major', 'G7/B', 'V' + SUP6 + SUB5), ('C major', 'D/F#', 'V' + SUP6 + '/V'),
+        FL, SH = chr(0x266D), chr(0x266F)
+        cases = [('Db major', 'Eb7', 'II7(V7/V)'), ('Db major', 'Db/C', 'I/VII'), ('Db major', 'Bbm7', 'vi7'),
+                 ('Db major', 'Gb/Ab', 'V11'), ('C major', 'Fm', 'iv'), ('C major', 'Bb', FL + 'VII'),
+                 ('C major', 'C/G', 'I/V'), ('C major', 'G7/B', 'V7/VII'), ('C major', 'D/F#', 'II/' + SH + 'IV(V/V)'),
+                 ('C major', 'E/G#', 'III/' + SH + 'V(V/vi)'), ('C major', 'Fm/Ab', 'iv/' + FL + 'VI'), ('C major', 'C7', 'I7(V7/IV)'),
+                 ('E minor', 'F#/A#', 'II/' + SH + 'IV(V/V)'), ('E minor', 'A', 'IV'),
                  ('A minor', 'E7', 'V7'), ('A minor', 'G', 'VII'), ('C major', 'N.C.', 'N.C.')]
         wrong = [f'{s} in {k}: {roman(s, k)} (want {w})' for k, s, w in cases if roman(s, k) != w]
-        result('romans: Roman numerals, figures, secondary dominants', not wrong, '; '.join(wrong))
+        result('romans: degrees, chord/bass-degree inversions, II(V/V) secondary dominants', not wrong, '; '.join(wrong))
 
         # 5. make_track: a first-pass track (format.md) from a chart per bar; the Fm bar written as "F?" (unsure)
         bars_txt = [c if c != 'Fm' else 'F?' for c in PROG]
