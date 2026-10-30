@@ -84,6 +84,7 @@ Shape: the agent sets up the **whole song and every option card in one go**; the
 3. **Timeline.** The user's song file is the timeline (offset 0). `beat_grid.py` → BPM + beat phase; check for half tempo (§6.3). `bar_report.py` → first downbeat (`barStart`), odd bars, duration. Loudness fingerprint (`env`) from the mix. An instrumental (if any) gets its offset by cross-correlation.
 4. **Keys and sections.** Key(s) and change points from the `bar_report.py` header; boundaries on bar lines from stem levels + pattern restarts (§6.4).
 5. **First-pass chords, whole song.** Evidence order: bass stem → source chart aligned to bars → chroma only as a quality check. Write `{work}/chart.json` (one string per bar; the format is in `make_track.py`'s header) and build the track with `make_track.py` (§6.1). Disagreement: keep the source chord, mark it `?` (`conf: "low"`) and note the measured alternative.
+   - **Rows follow the phrases** (the user's rule, 2026-10-30: rows "according to the paragraphs"). Every section starts a display row, and each row is one line of the section. `make_track.py` does this by default: 4-bar lines from each section's start, with a 1–2 bar remainder joined to the line before. When the lines are not 4 bars (a 6-bar line, a 2-bar tail of its own), give `rows` (bar numbers) in the chart. Before reporting, check in the checker that no row starts mid-line and every section heading starts a row.
    - **Riffs:** a single-note riff (no chords played) gets the chord it implies per riff cycle, from the riff's notes and the bass, marked `?` when unsure; the track note says the section is a riff.
    - **Breaks:** an N.C. both sources agree on gets no card; mark it `?` to card it.
 6. **All option cards.** `cards.py … --write` applies the rule (its header has the details):
@@ -253,6 +254,7 @@ Every piano voicing (chart and option cards) is voice-led: keep common tones, mo
 | Every major chord gets a maj7 card (67 cards on LOVE 2000) | distorted guitar adds a major 7th to the chroma | `cards.py`: a variant must beat this song's own median gain + 0.05 (§5 Phase 1.6); 22 cards |
 | Nonsense candidates (Amaj7/Db, Ebm7b5/A in D♭) | "+ parallel minor" let foreign notes in | ≤ 1 note outside the key, usual roots only, half-diminished only on vii/#iv (`cards.py`) |
 | An inversion coloured as a secondary dominant | `/bass` written in the numeral | figures (`I⁴₂`), `romans.py` (§3) |
+| Rows start mid-line in the checker ("a bit messy", This game) | `make_track.py` cut rows every 4 bars from bar 1, across section starts | rows restart at every section, 4-bar lines inside, short tails joined; `rows` for other phrase lengths (§5 step 5) |
 | Tool crash on a Japanese file name | console not UTF-8 | `PYTHONUTF8=1`; tools reconfigure output to UTF-8 |
 
 Frame methods (tempo, key, `barStart`) are reliable; chord naming is where these rules matter.

@@ -10,12 +10,15 @@ chart.json (write it in {work}; bar numbers start at 1):
    "short": {"21": 2},                                                   (optional: bars with another beat count)
    "sections": [{"name": "Intro", "from": 1, "to": 16}, ...],
    "chart": ["Db", "Db Gb", "%", "-", "Bbm7 Eb7?", "G/A=V11", ...],     (one string per bar)
+   "rows": [1, 5, 9, 13, 19],                                            (optional: bars where display rows start)
    "stems": ["vocals", "drums", "bass", "guitar", "piano", "other"],     (optional, default all six)
    "note": "sources, how chords were found, copy-to-repeats rule", "stemsFrom": "..."}
 One chart string per bar: chords split the bar evenly ("Db Gb" = two beats each in 4/4); "-" holds the chord
 before (a whole bar, or one slot: "Db - Gb -"); "%" repeats the bar before; "N.C." = no chord; a trailing "?"
 marks the chord conf "low"; "=<numeral>" overrides the Roman numeral (otherwise romans.py writes it from the key).
-Bars after the chart hold the last chord. Before barStart the track gets an N.C.; rows start every 4 bars.
+Bars after the chart hold the last chord. Before barStart the track gets an N.C.
+Display rows follow the phrases: each section starts a row, then a row every 4 bars inside it; a 1-2 bar
+remainder joins the row before. Give "rows" (bar numbers) when the phrases are not 4-bar lines.
 --bars takes duration, env and envRate from bar_report.py's bars.json.
 Prints a summary; the track still needs cards.py (option cards) and measure_voicings.py.
 """
@@ -84,12 +87,23 @@ sections = []
 for s in C.get('sections', []):
     s0, s1 = bars_to_time(int(s['from']), int(s['to']))
     sections.append({'name': s['name'], 'start': s0, 'end': s1})
-rows, nxt = [0], 1
-for idx, c in enumerate(chords):
-    while nxt <= last_bar and c['t'] >= bt(nxt) - 0.01:
-        if not rows or rows[-1] != idx:
-            rows.append(idx)
-        nxt += 4
+# display rows follow the phrases: every section starts a row, then a row every 4 bars inside it,
+# and a 1-2 bar remainder stays with the line before (a tail keeps its cadence); "rows" in the chart overrides
+if C.get('rows'):
+    row_bars = sorted({int(b) for b in C['rows']})
+else:
+    row_bars, secs = [], sorted(C.get('sections', []), key=lambda s: int(s['from']))
+    for k, s in enumerate(secs):
+        b0 = int(s['from'])
+        b1 = int(secs[k + 1]['from']) - 1 if k + 1 < len(secs) else max(int(s['to']), b0)
+        row_bars += [b for b in range(b0, b1 + 1, 4) if b == b0 or b1 - b + 1 > 2]
+    row_bars = row_bars or list(range(1, last_bar + 1, 4))
+rows = [0]
+for b in row_bars:
+    idx = next((i for i, c in enumerate(chords) if c['t'] >= bt(b) - 0.01), None)
+    if idx is not None and idx not in rows:
+        rows.append(idx)
+rows.sort()
 kinds = C.get('stems') or ['vocals', 'drums', 'bass', 'guitar', 'piano', 'other']
 slug = C['slug']
 T = {'title': C['title'], 'artist': C.get('artist', ''),

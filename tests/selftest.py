@@ -208,6 +208,8 @@ def main():
                [c['chord'] for c in chords] == want and times_ok and chords[FM_INDEX].get('conf') == 'low'
                and [c['roman'] for c in chords[1:5]] == ['I', 'vi', 'IV', 'V'] and len(T.get('env', [])) > 0,
                ' '.join(f"{c['chord']}={c['roman']}" for c in chords[:9]))
+        result('make_track: rows start at sections, then every 4 bars', T.get('rowBreaks') == [0, 1, 5, 9, 13],
+               str(T.get('rowBreaks')))
 
         # 6. cards: the unsure F gets a card offering Fm; the plain chords get none (no maj7 flood)
         code, out, err = run(py, 'cards.py', [track, stems, '0', '--write'], work)

@@ -9,6 +9,8 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 | 2026-10-25 | Windows 11 Pro | 3.11.9 | Claude Code (fork) | 0.2.0 first pass of the same song, stems reused, checker Chord Follower | Done to Checkpoint A: D-flat major, 170 BPM, 187 bars, 14 sections, 23 option cards; `check_format.py` OK; 16 unclear or missing places in the guide reported |
 | 2026-10-25 | Windows 11 Pro | 3.11.9 | Claude Code | `tests/selftest.py` | All 19 pass in about 20 s, after the beat_grid fix below |
 | 2026-10-25 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.1: `tests/selftest.py` (now with romans, make_track, cards, env); `cards.py` on LOVE 2000's first-pass track with stems rebuilt from its MP4s | All 25 pass; LOVE 2000 gets 22 cards in about 5 s (the hand-made 0.2.0 pass had 23, after a first count of 67) |
+| 2026-10-30 | Windows 11 Pro | 3.11.9 | Claude Code (fork) | 0.2.1 first pass and Phase 2 on a J-rock anime song with key changes (This game, Konomi Suzuki), checker Chord Follower | Done to Phase 2: C-sharp minor, E minor, F minor, 147 BPM, 174 bars, 52 option cards (one pick changed a chord); found: rows cut across section starts (fixed 0.2.2), `chordtones.js` reads a power chord (`C#5`) as a major triad (written `C#(no3)` instead), `cards.py` can print a card's bar one too low when a chord starts on a bar line (label only) |
+| 2026-10-30 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.2: `tests/selftest.py` (now checks rows) | All 26 pass |
 
 ## Test scripts
 
@@ -34,4 +36,5 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 - Candidates such as Amaj7/Db and Ebm7b5/A got through "+ parallel minor"; `cards.py` allows one note outside the key, usual roots only, and half-diminished only on vii and #iv.
 - The 0.2.0 run needed throwaway scripts to build the track, apply the card rule and compute `env`; these are now `make_track.py`, `cards.py` and `bar_report.py`'s `env`.
 - `check_format.py` first flagged picks and option voicings left over from cards already applied; the checker ignores those, so they are allowed.
+- `make_track.py` cut display rows every 4 bars from bar 1, so rows started mid-line after any section that did not start on that grid (This game); rows now restart at every section (0.2.2).
 - The self-test's first fake drums were digitally silent between hits, which made a quiet hi-hat as strong as the snare in librosa's onset measure; the fake drum stem now has a noise floor like real separated stems.
