@@ -114,6 +114,7 @@ def roman(sym, key):
         return degree(bass, key) + '11'
     # secondary dominant: a major triad or dominant 7th on a root that points at another degree
     sec = (SEC_MINOR if minor_key else SEC_MAJOR).get(r)
-    dominant = third == 4 and fifth == 7 and sev in (None, 10) and re.fullmatch(r'(7|9|13)?', suf or '')
-    func = f'(V{suf}/{sec})' if sec and dominant and not (r == 0 and sev is None) else ''
+    alt = re.fullmatch(r'(7|9|13)?(add[29]|6)?(\([b#♭♯](5|9|11|13)\))?', suf or '')   # F#add9, B7(b9) keep their major 3rd
+    dominant = third == 4 and fifth == 7 and sev in (None, 10) and alt
+    func = f'(V{alt.group(1) or ""}/{sec})' if sec and dominant and not (r == 0 and sev is None) else ''
     return num + suf + ('/' + degree(bass, key) if bass and b else '') + func
