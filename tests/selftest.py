@@ -134,14 +134,15 @@ def main():
 
         # 1. chordtones.js parses symbols
         js = os.path.join(TOOLS, 'chordtones.js').replace('\\', '/')
-        syms = ['Cmaj7', 'F#m7b5', 'C/E', 'Bb7sus4', 'N.C.']
+        syms = ['Cmaj7', 'F#m7b5', 'C/E', 'Bb7sus4', 'N.C.', 'C#5']
         p = subprocess.run(['node', '-e', f"const CT=require({json.dumps(js)});console.log(JSON.stringify({json.dumps(syms)}.map(s=>CT.parse(s))))"],
                            capture_output=True, text=True)
         try:
             got = json.loads(p.stdout)
             want = [{0, 4, 7, 11}, {6, 9, 0, 4}, {0, 4, 7}, {10, 3, 5, 8}]
-            ok = all(set(g['pcs']) == w for g, w in zip(got[:4], want)) and got[2]['bass'] == 4 and got[4] is None
-            result('chordtones.js parses chord symbols', ok, '' if ok else p.stdout + p.stderr)
+            ok = (all(set(g['pcs']) == w for g, w in zip(got[:4], want)) and got[2]['bass'] == 4 and got[4] is None
+                  and set(got[5]['pcs']) == {1, 8})
+            result('chordtones.js parses chord symbols (power chord without a third)', ok, '' if ok else p.stdout + p.stderr)
         except Exception as e:
             result('chordtones.js parses chord symbols', False, f'{e}: {p.stdout} {p.stderr}')
 

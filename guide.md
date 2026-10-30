@@ -255,6 +255,8 @@ Every piano voicing (chart and option cards) is voice-led: keep common tones, mo
 | Nonsense candidates (Amaj7/Db, Ebm7b5/A in D♭) | "+ parallel minor" let foreign notes in | ≤ 1 note outside the key, usual roots only, half-diminished only on vii/#iv (`cards.py`) |
 | An inversion coloured as a secondary dominant | `/bass` written in the numeral | figures (`I⁴₂`), `romans.py` (§3) |
 | Rows start mid-line in the checker ("a bit messy", This game) | `make_track.py` cut rows every 4 bars from bar 1, across section starts | rows restart at every section, 4-bar lines inside, short tails joined; `rows` for other phrase lengths (§5 step 5) |
+| A power chord (`C#5`) sounds with a major third | `chordtones.js` had no rule for `5` | `5` after the root = root + fifth (0.2.2); write the chart's power chords as they are |
+| A card's bar number one too low | chord times rounded to ms, floored to the bar before | `cards.py` allows 10 ms (0.2.2) |
 | Tool crash on a Japanese file name | console not UTF-8 | `PYTHONUTF8=1`; tools reconfigure output to UTF-8 |
 
 Frame methods (tempo, key, `barStart`) are reliable; chord naming is where these rules matter.

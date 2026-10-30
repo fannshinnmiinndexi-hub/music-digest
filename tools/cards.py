@@ -36,7 +36,7 @@ T = json.load(open(a.track, encoding='utf-8-sig'))
 ch = T['chords']
 NC = lambda c: c['chord'].upper() in ('N.C.', 'NC')
 bar_len = T['beatsPerBar'] * 60 / T['bpm']
-bar_of = lambda t: int((t - T['barStart']) / bar_len + 1e-6) + 1
+bar_of = lambda t: int((t - T['barStart'] + 0.01) / bar_len) + 1  # chord times are rounded to ms: allow 10 ms before the bar line
 
 
 def key_at(t):

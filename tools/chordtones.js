@@ -7,6 +7,7 @@ const CT = (() => {
     sym = String(sym||'').replace(/[?\s]/g,'').replace(/♭/g,'b').replace(/♯/g,'#');
     const m = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/.exec(sym); if (!m) return null;
     const root = pcOf(m[1]); const bass = m[3] ? pcOf(m[3]) : root; let q = m[2];
+    const power = /^5(?!\d)/.test(q); if (power) q = q.slice(1);   // C5 = root + fifth, no third
     let third = 4, fifth = 7, sev = null; const ext = new Set();
     if (/^(maj|M|Δ)/.test(q)){ if (/^(maj|M|Δ)(7|9|11|13)/.test(q)) sev = 11; q = q.replace(/^(maj|M|Δ)/,''); }
     else if (/^(m|min|-)(?!aj)/.test(q)){ third = 3; q = q.replace(/^(min|m|-)/,''); if (/^(maj|M)7/.test(q)){ sev = 11; q = q.replace(/^(maj|M)/,''); } }
@@ -27,7 +28,7 @@ const CT = (() => {
     if (/b9/.test(q)) ext.add(1); if (/#9/.test(q)) ext.add(3); if (/#11/.test(q)) ext.add(6); if (/b13/.test(q)) ext.add(8);
     if (/b5/.test(q) && third !== 3) fifth = 6; if (/#5/.test(q)) fifth = 8;
     const tones = [0, third, fifth]; if (sev != null) tones.push(sev); ext.forEach(e => tones.push(e));
-    if (/no3/.test(q)) tones.splice(tones.indexOf(third),1);
+    if (power || /no3/.test(q)) tones.splice(tones.indexOf(third),1);
     if (/no5|omit5/.test(q)) tones.splice(tones.indexOf(fifth),1);
     const uniq = [...new Set(tones)];
     return {root, bass, tones: uniq, pcs: [...new Set(uniq.map(t => (root+t)%12))]};
