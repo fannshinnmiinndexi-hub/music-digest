@@ -1,0 +1,31 @@
+# Runs tests/selftest.py (the tools on a fake song, no demucs, no real audio) on Windows, Linux and macOS
+# whenever the plugin is pushed to GitHub.
+name: selftest
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install the measuring packages
+        run: python -m pip install numpy scipy soundfile librosa
+      - name: Self-test
+        env:
+          PYTHONUTF8: '1'
+        run: python tests/selftest.py
