@@ -185,7 +185,11 @@ def main():
                  ('C major', 'C/G', 'I/V'), ('C major', 'G7/B', 'V7/VII'), ('C major', 'D/F#', 'II/' + SH + 'IV(V/V)'),
                  ('C major', 'E/G#', 'III/' + SH + 'V(V/vi)'), ('C major', 'Fm/Ab', 'iv/' + FL + 'VI'), ('C major', 'C7', 'I7(V7/IV)'),
                  ('E minor', 'F#/A#', 'II/' + SH + 'IV(V/V)'), ('E minor', 'A', 'IV'), ('G major', 'B7(b9)', 'III7(b9)(V7/vi)'),
-                 ('A minor', 'E7', 'V7'), ('A minor', 'G', 'VII'), ('C major', 'N.C.', 'N.C.')]
+                 ('A minor', 'E7', 'V7'), ('A minor', 'G', 'VII'), ('C major', 'N.C.', 'N.C.'),
+                 # charts' easy spellings, numerals by function: D#/G is D# over F##, Fdim is E#dim
+                 ('B major', 'D#/G', 'III/' + SH + 'V(V/vi)'), ('B major', 'D#7/G', 'III7/' + SH + 'V(V7/vi)'),
+                 ('B major', 'Fdim', SH + 'iv°'), ('B major', 'Fm7b5', SH + 'ivø7'), ('B major', 'C#add9/F', 'IIadd9/' + SH + 'IV(V/V)'),
+                 ('C major', 'C/F#', 'I/' + SH + 'IV'), ('B major', 'D#7b9', 'III7b9(V7/vi)'), ('C major', 'Abdim', SH + 'v°')]
         wrong = [f'{s} in {k}: {roman(s, k)} (want {w})' for k, s, w in cases if roman(s, k) != w]
         result('romans: degrees, chord/bass-degree inversions, II(V/V) secondary dominants', not wrong, '; '.join(wrong))
 

@@ -5,7 +5,9 @@ roman(sym, key) writes a chord's Roman numeral in the house style (guide section
   the major or natural minor scale, with ♭/♯ for notes outside it (♭III, ♯IV); inversions as chord/bass degree
   (D/F# in D = I/III, Db/C in Db = I/VII); a secondary dominant is its own degree with the function in
   parentheses (II(V/V), III7(V7/vi), II/♯IV(V/V)); a major triad over the note a whole step above its root
-  (G/A) is that note's 11 chord (V11 in D).
+  (G/A) is that note's 11 chord (V11 in D). Spelling follows function, not the chart's letters: a slash bass
+  by its interval above the root (D#/G in B = III/♯V), a dim or half-dim on a flat degree as the raised
+  degree below (Fdim in B = ♯iv°).
 key_scale(key) gives the key's pitch classes, borrowed roots and tonic for the card filter.
 Pure Python, no packages.
 """
@@ -94,8 +96,27 @@ def degree(note, key):
     return ('♯' * d if d > 0 else '♭' * -d) + ROMAN[i]
 
 
+def spell(note, semis, steps):
+    """The note `semis` semitones above `note`, written with the letter `steps` letters above it (D# +4, 2 -> F##)."""
+    letter = LETTERS[(LETTERS.index(note[0]) + steps) % 7]
+    d = (pc(note) + semis - LET[letter] + 6) % 12 - 6
+    return letter + ('#' * d if d > 0 else 'b' * -d)
+
+
+def bass_steps(b, fifth):
+    """Semitones from the root to the bass -> letters above the root, as the interval is usually spelled."""
+    if b == 6:
+        return 4 if fifth == 6 else 3        # the b5 of a dim chord; else #11 (C/F#)
+    if b == 8:
+        return 4 if fifth == 8 else 5        # the #5 of an aug chord; else b6 (C/Ab)
+    return {1: 1, 2: 1, 3: 2, 4: 2, 5: 3, 7: 4, 9: 5, 10: 6, 11: 6}[b]
+
+
 def roman(sym, key):
-    """Chord symbol + key name -> Roman numeral in the house style ('?' when it can't be read)."""
+    """Chord symbol + key name -> Roman numeral in the house style ('?' when it can't be read).
+    Charts spell for easy reading (D#/G, Fdim in B major); the numeral is spelled by function:
+    a slash bass by its interval above the root (D#/G -> D# over F##, III/#V), and a dim or half-dim chord
+    on a flat degree as the raised degree below, the leading tone it is (F in B -> E#, #iv°)."""
     if sym.strip().upper() in ('N.C.', 'NC'):
         return 'N.C.'
     s = split(sym)
@@ -105,16 +126,20 @@ def roman(sym, key):
     tonic, minor_key = key_of(key)
     r = (pc(root) - tonic) % 12
     is_min, third, fifth, sev, suf = shape(q)
+    if third == 3 and fifth == 6 and degree(root, key)[0] == '♭':
+        root = spell(root, 0, 6)              # F -> E#: the same note, one letter lower
     num = degree(root, key)
     if is_min or (third == 3):
         num = num.lower()
     b = (pc(bass) - pc(root)) % 12 if bass else 0
+    if b:
+        bass = spell(root, b, bass_steps(b, fifth))
     # G/A: a major triad over the note a whole step above its root -> that note's 11 chord
     if bass and b == 2 and not is_min and third == 4 and sev is None:
         return degree(bass, key) + '11'
     # secondary dominant: a major triad or dominant 7th on a root that points at another degree
     sec = (SEC_MINOR if minor_key else SEC_MAJOR).get(r)
-    alt = re.fullmatch(r'(7|9|13)?(add[29]|6)?(\([b#♭♯](5|9|11|13)\))?', suf or '')   # F#add9, B7(b9) keep their major 3rd
+    alt = re.fullmatch(r'(7|9|13)?(add[29]|6)?(\(?[b#♭♯](5|9|11|13)\)?)?', suf or '')   # F#add9, B7(b9), B7b9 keep their major 3rd
     dominant = third == 4 and fifth == 7 and sev in (None, 10) and alt
     func = f'(V{alt.group(1) or ""}/{sec})' if sec and dominant and not (r == 0 and sev is None) else ''
     return num + suf + ('/' + degree(bass, key) if bass and b else '') + func

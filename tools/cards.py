@@ -51,9 +51,15 @@ def chords_in(s):
     return [i for i, c in enumerate(ch) if s['start'] - 0.01 <= c['t'] < s['end'] - 0.01]
 
 
+def beats(dt):
+    """Seconds -> beats on the eighth-note grid. Whole beats split pushed chords: round() sends 2.49 and 2.51
+    (the same 'and of 2' a few ms apart) to 2 and 3, so equal riffs looked different."""
+    return round(dt * T['bpm'] / 60 * 2) / 2
+
+
 def pattern(s, idx):
     """(beat offset from the section start, symbol) per chord, to compare instances."""
-    return [(round((ch[i]['t'] - s['start']) * T['bpm'] / 60), ch[i]['chord']) for i in idx]
+    return [(beats(ch[i]['t'] - s['start']), ch[i]['chord']) for i in idx]
 
 
 # 1. which chords to look at
@@ -67,7 +73,7 @@ for s in sorted(T.get('sections', []), key=lambda s: s['start']):
         half = (s['end'] - s['start']) / 2
         p = pattern(s, idx)
         a1 = [x for x in p if x[0] * 60 / T['bpm'] < half - 0.01]
-        a2 = [(o - round(half * T['bpm'] / 60), c) for o, c in p if o * 60 / T['bpm'] >= half - 0.01]
+        a2 = [(o - beats(half), c) for o, c in p if o * 60 / T['bpm'] >= half - 0.01]
         use = [i for i in idx if ch[i]['t'] < s['start'] + half - 0.01] if a1 and a1 == a2 else idx
         for i in use:
             look.add(i); why.setdefault(i, f'first {base}')
