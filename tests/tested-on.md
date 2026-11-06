@@ -13,6 +13,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 | 2026-10-30 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.2: `tests/selftest.py` (now checks rows, power chords and chord-book numerals); the new `cards.py` bar labels and `romans.py` numerals on This game's track | All 26 pass; 0 of 205 labels off (83 before); 32 numerals rewritten (e.g. F#/A# = II/♯IV(V/V)) |
 | 2026-11-06 | Windows 11 Pro | 3.11.9 | Claude Code (fork) | 0.2.2 first pass on a J-pop anime song in a sharp minor key with pushed riffs (残響散歌, Aimer) | Done to Checkpoint A: G-sharp minor (written in B), 171 BPM, 128 bars, 64 cards after hand-removing repeats (94 proposed); found: `cards.py` saw V2's pushed riff as different from V1's (whole-beat rounding), `romans.py` gave chart spellings (D#/G = ♭VI, Fdim = ♭v); both fixed in 0.2.3 |
 | 2026-11-06 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.3: `tests/selftest.py` (new numeral cases); the new section comparison and numerals on 残響散歌's track | All 26 pass; V2 against V1: 3 differences (bars 67–68), 10 before; numerals match the hand-written ones except D#aug and Fm, kept as hand labels |
+| 2026-11-06 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.4: `tests/selftest.py` (leading-tone functions, chord over a held bass); `cards.py`'s chord selection dry-run on 残響散歌's track; `check_format.py` on its finished track | All 26 pass; 36 chords in riff and phrase repeats left without a card (bars 4–28, 43–47, 84–91, 122–126); format OK |
 
 ## Test scripts
 
@@ -22,6 +23,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 
 ## Not tested yet
 
+- `cards.py`'s repeats inside a section: not in the self-test's fake song (its repeat is a whole half); checked only on 残響散歌's track.
 - macOS and Linux (the GitHub workflow is ready).
 - Separation through demucs inside a digest on 0.2.0 (both 0.2.0 runs reused stems from an earlier demucs run).
 - A checker built by `/localize-music-digest` (only Chord Follower has been connected).
@@ -44,3 +46,4 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 - The self-test's first fake drums were digitally silent between hits, which made a quiet hi-hat as strong as the snare in librosa's onset measure; the fake drum stem now has a noise floor like real separated stems.
 - `cards.py` rounded chord offsets to whole beats when comparing section instances; a pushed chord near x.5 beats went to different beats in two instances, so equal riffs got extra cards (残響散歌 V2). It now uses the eighth-note grid (0.2.3).
 - `romans.py` counted degrees from the chart's letters, which are spelled for easy reading (D#/G, Fdim in B major gave `♭VI` and `♭v°`); bass notes are now spelled by their interval above the root and dim chords as leading tones (0.2.3).
+- After the 残響散歌 run (0.2.4): the first pass had to remove 30 cards on repeats inside a section by hand, now done by `cards.py`; picks keys rounded in Python (`round()`, half to even) missed two of the checker's keys (`Math.round`, half up); `romans.py`'s 11-chord reading of a chord over a held bass (`VI11`) was replaced by chord/bass (`V/VI`) at the user's choice.

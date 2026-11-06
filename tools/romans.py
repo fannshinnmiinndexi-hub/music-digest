@@ -4,8 +4,9 @@ roman(sym, key) writes a chord's Roman numeral in the house style (guide section
   uppercase major, lowercase minor, ° dim, ø half-dim, + aug; degrees are counted by letter from the tonic of
   the major or natural minor scale, with ♭/♯ for notes outside it (♭III, ♯IV); inversions as chord/bass degree
   (D/F# in D = I/III, Db/C in Db = I/VII); a secondary dominant is its own degree with the function in
-  parentheses (II(V/V), III7(V7/vi), II/♯IV(V/V)); a major triad over the note a whole step above its root
-  (G/A) is that note's 11 chord (V11 in D). Spelling follows function, not the chart's letters: a slash bass
+  parentheses (II(V/V), III7(V7/vi), II/♯IV(V/V)), and so is a secondary leading-tone chord, a dim or half-dim
+  a half step below its target (♯iv°(vii°/V), ♯ivø7(viiø7/V)); a chord over a held bass that is not its own note
+  stays chord/bass degree, a pedal point (G/A in D = IV/V, not V11). Spelling follows function, not the chart's letters: a slash bass
   by its interval above the root (D#/G in B = III/♯V), a dim or half-dim on a flat degree as the raised
   degree below (Fdim in B = ♯iv°).
 key_scale(key) gives the key's pitch classes, borrowed roots and tonic for the card filter.
@@ -19,6 +20,9 @@ MINOR = [0, 2, 3, 5, 7, 8, 10]
 # targets of secondary dominants: root of the dominant -> the degree it points at (major keys)
 SEC_MAJOR = {2: 'V', 4: 'vi', 9: 'ii', 11: 'iii', 0: 'IV'}
 SEC_MINOR = {0: 'iv', 2: 'V'}
+# targets of secondary leading-tone chords: root of the dim chord -> the degree a half step up (not the key's own vii°)
+LT_MAJOR = {1: 'ii', 3: 'iii', 4: 'IV', 6: 'V', 8: 'vi'}
+LT_MINOR = {4: 'iv', 6: 'V', 7: 'VI'}
 
 
 def pc(name):
@@ -134,12 +138,12 @@ def roman(sym, key):
     b = (pc(bass) - pc(root)) % 12 if bass else 0
     if b:
         bass = spell(root, b, bass_steps(b, fifth))
-    # G/A: a major triad over the note a whole step above its root -> that note's 11 chord
-    if bass and b == 2 and not is_min and third == 4 and sev is None:
-        return degree(bass, key) + '11'
     # secondary dominant: a major triad or dominant 7th on a root that points at another degree
     sec = (SEC_MINOR if minor_key else SEC_MAJOR).get(r)
     alt = re.fullmatch(r'(7|9|13)?(add[29]|6)?(\(?[b#♭♯](5|9|11|13)\)?)?', suf or '')   # F#add9, B7(b9), B7b9 keep their major 3rd
     dominant = third == 4 and fifth == 7 and sev in (None, 10) and alt
     func = f'(V{alt.group(1) or ""}/{sec})' if sec and dominant and not (r == 0 and sev is None) else ''
+    lt = (LT_MINOR if minor_key else LT_MAJOR).get(r)
+    if third == 3 and fifth == 6 and lt:
+        func = f'(vii{suf}/{lt})'
     return num + suf + ('/' + degree(bass, key) if bass and b else '') + func

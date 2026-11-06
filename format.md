@@ -82,7 +82,7 @@ Two folders from `config.json`:
 {"picks": {"400": 1}, "updated": "2026-10-25T00:00:00Z"}
 ```
 
-- Key = `String(Math.round(chord.t * 100))`; value = zero-based option index (the last index past the options = N.C.). Missing = option 0.
+- Key = `String(Math.round(chord.t * 100))` (.5 rounds up: in Python `math.floor(t * 100 + 0.5)`, not `round()`, which rounds 792.5 to 792); value = zero-based option index (the last index past the options = N.C.). Missing = option 0.
 
 ## The checker
 

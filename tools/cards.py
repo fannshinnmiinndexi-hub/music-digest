@@ -6,6 +6,8 @@ Usage: {python} cards.py <track.json> <stems dir> <stem offset> [--also 12,40] [
 Which chords are looked at:
   - every chord of the FIRST instance of each section (names without their number: C1, C2 -> C);
     when the second half of that instance repeats the first half's chart, only the first half;
+    a riff or phrase repeat inside it (the same chord 1, 2, 4 or 8 bars after the same chord, at the same place
+    in the bar) gets no card and takes the earlier chord's pick (printed as "repeats");
   - in later instances, only where the chart differs from the first instance at the same place;
   - every chord marked conf "low", the song's last chord, and the chord indices given with --also;
   - never an N.C. (a break the sources agree on gets no card; mark it "?" in the chart to card it).
@@ -62,8 +64,19 @@ def pattern(s, idx):
     return [(beats(ch[i]['t'] - s['start']), ch[i]['chord']) for i in idx]
 
 
+def repeat_of(i, idx):
+    """The earlier chord in the same section that chord i repeats (same symbol, 1/2/4/8 bars before), or None."""
+    for j in idx:
+        if j >= i or ch[j]['chord'] != ch[i]['chord']:
+            continue
+        k = (ch[i]['t'] - ch[j]['t']) / bar_len
+        if round(k) in (1, 2, 4, 8) and abs(k - round(k)) < 0.02:
+            return repeats.get(j, j)
+    return None
+
+
 # 1. which chords to look at
-look, why = set(), {}
+look, why, repeats = set(), {}, {}
 first = {}
 for s in sorted(T.get('sections', []), key=lambda s: s['start']):
     base = re.sub(r'[\s\d]+$', '', s['name']) or s['name']
@@ -76,7 +89,11 @@ for s in sorted(T.get('sections', []), key=lambda s: s['start']):
         a2 = [(o - beats(half), c) for o, c in p if o * 60 / T['bpm'] >= half - 0.01]
         use = [i for i in idx if ch[i]['t'] < s['start'] + half - 0.01] if a1 and a1 == a2 else idx
         for i in use:
-            look.add(i); why.setdefault(i, f'first {base}')
+            src = repeat_of(i, idx)
+            if src is None:
+                look.add(i); why.setdefault(i, f'first {base}')
+            else:
+                repeats[i] = src
     else:
         s0, idx0 = first[base]
         p0 = set(pattern(s0, idx0))
@@ -92,6 +109,7 @@ if last is not None:
 for x in filter(None, a.also.split(',')):
     look.add(int(x)); why.setdefault(int(x), 'asked (--also)')
 look = sorted(i for i in look if not NC(ch[i]) or ch[i].get('conf') == 'low')
+repeats = {i: j for i, j in repeats.items() if i not in look}   # forced ones (low, last, --also) keep their card
 if not look:
     sys.exit('cards: nothing to look at (no sections?)')
 
@@ -184,6 +202,9 @@ for i in look:
               + ', '.join(f'{x["chord"]} {x["score"]:.3f}' for x in chosen) + f'   ({why[i]})')
 
 print(f'looked at {nlook} chords; {len(cards)} cards')
+if repeats:
+    print(f'repeats inside a section, no card ({len(repeats)}); each takes the pick of the chord given: '
+          + ', '.join(f'{i}<-{j}' for i, j in sorted(repeats.items())))
 if a.write:
     for i, o in cards.items():
         ch[i]['options'] = o

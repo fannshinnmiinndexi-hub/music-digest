@@ -7,7 +7,7 @@ Reads {db}/tracks/<slug>.json, and if they exist {db}/tracks/<slug>/parts/piano.
 {db}/picks/<slug>.json. With --assets, also checks that every stem's audio file is there.
 Prints each problem; exit code 0 means none. ASCII only.
 """
-import argparse, json, os, re, sys
+import argparse, json, math, os, re, sys
 
 for _s in (sys.stdout, sys.stderr): _s.reconfigure(encoding='utf-8', errors='replace')
 
@@ -160,7 +160,8 @@ def check(db, slug, assets=None):
             bad.append('picks: needs a picks object')
         else:
             # picks left over from cards already applied are harmless (the checker ignores them)
-            carded = {str(round(c['t'] * 100)): len(c['options']) for c in chords
+            carded = {str(math.floor(c['t'] * 100 + 0.5)):   # Math.round in the checker: .5 rounds up, not to even
+                      len(c['options']) for c in chords
                       if isinstance(c, dict) and isinstance(c.get('options'), list) and num(c.get('t'))}
             for k, val in P.items():
                 if k in carded and not (isinstance(val, int) and 0 <= val <= carded[k]):
