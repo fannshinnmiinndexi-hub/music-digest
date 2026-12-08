@@ -14,6 +14,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 | 2026-11-06 | Windows 11 Pro | 3.11.9 | Claude Code (fork) | 0.2.2 first pass on a J-pop anime song in a sharp minor key with pushed riffs (残響散歌, Aimer) | Done to Checkpoint A: G-sharp minor (written in B), 171 BPM, 128 bars, 64 cards after hand-removing repeats (94 proposed); found: `cards.py` saw V2's pushed riff as different from V1's (whole-beat rounding), `romans.py` gave chart spellings (D#/G = ♭VI, Fdim = ♭v); both fixed in 0.2.3 |
 | 2026-11-06 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.3: `tests/selftest.py` (new numeral cases); the new section comparison and numerals on 残響散歌's track | All 26 pass; V2 against V1: 3 differences (bars 67–68), 10 before; numerals match the hand-written ones except D#aug and Fm, kept as hand labels |
 | 2026-11-06 | Windows 11 Pro | 3.11.9 | Claude Code | 0.2.4: `tests/selftest.py` (leading-tone functions, chord over a held bass); `cards.py`'s chord selection dry-run on 残響散歌's track; `check_format.py` on its finished track | All 26 pass; 36 chords in riff and phrase repeats left without a card (bars 4–28, 43–47, 84–91, 122–126); format OK |
+| 2026-12-08 | GitHub Actions: Windows Server 2025, Ubuntu 26.04, macOS 26 (arm64) | 3.11 and 3.12 on each (3.11.9 to 3.12.16), librosa 1.0.1 | the workflow | 0.2.4: `tests/selftest.py` through `.github/workflows/selftest.yml`, on the first push to GitHub | All 26 pass in all six jobs |
 
 ## Test scripts
 
@@ -24,7 +25,7 @@ One row per test run. Add a row whenever the plugin is tested on a new system, w
 ## Not tested yet
 
 - `cards.py`'s repeats inside a section: not in the self-test's fake song (its repeat is a whole half); checked only on 残響散歌's track.
-- macOS and Linux (the GitHub workflow is ready).
+- A real digest on macOS or Linux (the self-test passes there since 2026-12-08; demucs, ffmpeg and a checker there are untested).
 - Separation through demucs inside a digest on 0.2.0 (both 0.2.0 runs reused stems from an earlier demucs run).
 - A checker built by `/localize-music-digest` (only Chord Follower has been connected).
 - Agents other than Claude Code as the caller.

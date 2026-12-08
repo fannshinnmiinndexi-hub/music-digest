@@ -1,6 +1,6 @@
 # music-digest
 
-Version 0.2.4 (2026-11-06). Tested on Windows only; see `tests/tested-on.md`.
+Version 0.2.4 (2026-11-06). The self-test passes on Windows, Linux and macOS; real songs have been digested on Windows only. See `tests/tested-on.md`.
 
 **music-digest** breaks down the chord patterns of a song for study. Give it a song file: it separates the song into six stems, measures tempo, bars, sections, key and chords from the stems and from public chord charts, and writes two things: an analysis file (key and tempo, a chord map with Roman numerals, borrowed chords, secondary dominants, key changes, "steal this" moves, sources) and a track for a **checker**, a small player where you hear the stems, follow the chords and pick between measured options by ear. The digest goes round by round until you have confirmed every chord. Chords only: no melody, lyrics, arrangement or composing.
 
@@ -9,7 +9,7 @@ Version 0.2.4 (2026-11-06). Tested on Windows only; see `tests/tested-on.md`.
 **Two skills** sit on top. `/localize-music-digest` sets up a computer: it finds a Python that already has the packages (or installs what is missing), connects a checker that reads the format (or builds the simplest one), asks where analyses go, and writes the config. The config is kept in a folder outside any project: `.music-digest` in the user's home folder (for example `C:\Users\<name>\.music-digest`); song files, apps and Python environments never go there. To use another folder, set the environment variable `MUSIC_DIGEST_HOME` to its path. `/music-digest` runs a digest in two parts, **separate** then **analyze the chords**, as a fork in parallel with the conversation, works in a temporary folder it deletes afterwards, and reports back; run it again after you have picked the cards.
 
 ## Requirements
-- **A Python 3.11 or 3.12 (x64) with torch (CPU), demucs, librosa, soundfile and scipy**, plus **ffmpeg** and **node** on PATH. So far tested on Windows only.
+- **A Python 3.11 or 3.12 (x64) with torch (CPU), demucs, librosa, soundfile and scipy**, plus **ffmpeg** and **node** on PATH. The self-test passes with 3.11 and 3.12 on Windows, Linux and macOS; full digests have run on Windows only.
 - **An agent that can fork a skill, run commands and read and write files** (Claude Code).
 - **A checker** that reads `format.md`: an app you already have, or the simple one `/localize-music-digest` builds.
 
