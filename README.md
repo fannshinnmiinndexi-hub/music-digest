@@ -6,6 +6,7 @@
   <img alt="Windows, Linux, macOS" src="https://img.shields.io/badge/self--test-Windows%20%7C%20Linux%20%7C%20macOS-3b82c4?style=flat-square">
   <img alt="Python 3.11 and 3.12" src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3a9f6b?style=flat-square">
   <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/built%20with-Claude%20Code-d97757?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7a7870?style=flat-square"></a>
 </p>
 
 <img alt="How a digest goes: 1 separate the song into six stems, 2 measure tempo, bars, sections, key and chords, 3 put sure chords on the track and give unsure ones a card of measured options, 4 check by ear in the checker and pick, round after round until every chord is confirmed, 5 the analysis with Roman numerals, borrowed chords, key changes and moves to steal" src="docs/images/how-it-works.svg">
@@ -35,3 +36,7 @@ Keep this folder in one place, then make the two skills visible to the agent: li
 - 0.1.0 (2026-10-25): first version, from the claude.ai "music-digest" Project. Chords-only scope; home folder holds only the config; overtone fix in `chord_options`, `score_candidates` and `measure_voicings` (they used the bass to remove overtones and erased real chord tones); UTF-8 output for non-English file names; half-tempo rule; stricter maj7/add9 option cards; U-FRET `ufret_chord_datas`.
 
 Separation by [Demucs](https://github.com/facebookresearch/demucs).
+
+## Licence
+
+MIT, in `LICENSE`.
