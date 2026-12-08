@@ -1,5 +1,15 @@
 # music-digest
 
+<p>
+  <img alt="Version 0.2.4" src="https://img.shields.io/badge/version-0.2.4-d97757?style=flat-square">
+  <a href="https://github.com/fannshinnmiinndexi-hub/music-digest/actions/workflows/selftest.yml"><img alt="Self-test" src="https://github.com/fannshinnmiinndexi-hub/music-digest/actions/workflows/selftest.yml/badge.svg"></a>
+  <img alt="Windows, Linux, macOS" src="https://img.shields.io/badge/self--test-Windows%20%7C%20Linux%20%7C%20macOS-3b82c4?style=flat-square">
+  <img alt="Python 3.11 and 3.12" src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3a9f6b?style=flat-square">
+  <a href="https://claude.com/claude-code"><img alt="Built with Claude Code" src="https://img.shields.io/badge/built%20with-Claude%20Code-d97757?style=flat-square"></a>
+</p>
+
+<img alt="How a digest goes: 1 separate the song into six stems, 2 measure tempo, bars, sections, key and chords, 3 put sure chords on the track and give unsure ones a card of measured options, 4 check by ear in the checker and pick, round after round until every chord is confirmed, 5 the analysis with Roman numerals, borrowed chords, key changes and moves to steal" src="docs/images/how-it-works.svg">
+
 Version 0.2.4 (2026-11-06). The self-test passes on Windows, Linux and macOS; real songs have been digested on Windows only. See `tests/tested-on.md`.
 
 **music-digest** breaks down the chord patterns of a song for study. Give it a song file: it separates the song into six stems, measures tempo, bars, sections, key and chords from the stems and from public chord charts, and writes two things: an analysis file (key and tempo, a chord map with Roman numerals, borrowed chords, secondary dominants, key changes, "steal this" moves, sources) and a track for a **checker**, a small player where you hear the stems, follow the chords and pick between measured options by ear. The digest goes round by round until you have confirmed every chord. Chords only: no melody, lyrics, arrangement or composing.

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<style>
+.box{fill:#f6f3ee;stroke:#8a7f76;stroke-width:1.2}.hi{fill:#fde2c0;stroke:#d9822b}.ear{fill:#dbe9f6;stroke:#3f78ad}
+.n{font-size:12px;font-weight:700;fill:#d9822b}.t{font-size:15px;font-weight:600;fill:#2b2521}.s{font-size:12px;fill:#5d544d}.m{font-family:ui-monospace,Consolas,monospace;font-size:11px;fill:#7d736b}
+.a{stroke:#6b6158;stroke-width:1.6;fill:none}.loop{stroke:#3f78ad;stroke-width:1.6;fill:none;stroke-dasharray:6 4}.lab{font-size:12px;fill:#3f78ad;font-style:italic}
+#ah path{fill:#6b6158}#ahl path{fill:#3f78ad}
+@media (prefers-color-scheme:dark){
+.box{fill:#1f1c19}.hi{fill:#4a2e12;stroke:#f0a24a}.ear{fill:#16283a;stroke:#7fb0dc}.n{fill:#f0a24a}.t{fill:#eee8e0}.s{fill:#b3aaa0}.m{fill:#8f857c}
+.a{stroke:#a59b91}.loop{stroke:#7fb0dc}.lab{fill:#7fb0dc}#ah path{fill:#a59b91}#ahl path{fill:#7fb0dc}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
+<marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+
+<rect class="box" x="10" y="40" width="170" height="190" rx="10"/>
+<text class="n" x="26" y="66">1</text><text class="t" x="26" y="88">Separate</text>
+<text class="s" x="26" y="114">the song into six</text><text class="s" x="26" y="132">stems: drums, bass,</text><text class="s" x="26" y="150">vocals, guitar, piano,</text><text class="s" x="26" y="168">other</text>
+<text class="m" x="26" y="206">demucs, or your own</text>
+
+<rect class="box" x="208" y="40" width="170" height="190" rx="10"/>
+<text class="n" x="224" y="66">2</text><text class="t" x="224" y="88">Measure</text>
+<text class="s" x="224" y="114">tempo grid, bars,</text><text class="s" x="224" y="132">sections, key and</text><text class="s" x="224" y="150">chords, from the stems</text><text class="s" x="224" y="168">and public chord charts</text>
+<text class="m" x="224" y="206">beat_grid, bar_report</text>
+
+<rect class="box hi" x="406" y="40" width="170" height="190" rx="10"/>
+<text class="n" x="422" y="66">3</text><text class="t" x="422" y="88">Track and cards</text>
+<text class="s" x="422" y="114">sure chords go on the</text><text class="s" x="422" y="132">track; unsure ones get</text><text class="s" x="422" y="150">a card of measured</text><text class="s" x="422" y="168">options</text>
+<text class="m" x="422" y="206">make_track, cards</text>
+
+<rect class="box ear" x="604" y="40" width="170" height="190" rx="10"/>
+<text class="n" x="620" y="66">4</text><text class="t" x="620" y="88">Check by ear</text>
+<text class="s" x="620" y="114">in the checker: hear</text><text class="s" x="620" y="132">the stems, follow the</text><text class="s" x="620" y="150">chords, pick an option</text><text class="s" x="620" y="168">on each card</text>
+<text class="m" x="620" y="206">format.md</text>
+
+<rect class="box" x="802" y="40" width="170" height="190" rx="10"/>
+<text class="n" x="818" y="66">5</text><text class="t" x="818" y="88">Analysis</text>
+<text class="s" x="818" y="114">key and tempo, chord</text><text class="s" x="818" y="132">map in Roman numerals,</text><text class="s" x="818" y="150">borrowed chords, key</text><text class="s" x="818" y="168">changes, moves to steal</text>
+<text class="m" x="818" y="206">romans</text>
+
+<path class="a" d="M180 135 H204" marker-end="url(#ah)"/><path class="a" d="M378 135 H402" marker-end="url(#ah)"/><path class="a" d="M576 135 H600" marker-end="url(#ah)"/><path class="a" d="M774 135 H798" marker-end="url(#ah)"/>
+<path class="loop" d="M689 230 V275 H491 V236" marker-end="url(#ahl)"/>
+<text class="lab" x="590" y="298" text-anchor="middle">next round, until every chord is confirmed by ear</text>
+<text class="s" x="10" y="22">Give it a song file. Chords only: no melody, lyrics, arrangement or composing.</text>
+</svg>
