@@ -1,5 +1,7 @@
 # music-digest
 
+English | [中文](README.zh.md)
+
 <p>
   <img alt="Version 0.2.4" src="https://img.shields.io/badge/version-0.2.4-d97757?style=flat-square">
   <a href="https://github.com/fannshinnmiinndexi-hub/music-digest/actions/workflows/selftest.yml"><img alt="Self-test" src="https://github.com/fannshinnmiinndexi-hub/music-digest/actions/workflows/selftest.yml/badge.svg"></a>
